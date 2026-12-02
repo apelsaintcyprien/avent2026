@@ -218,6 +218,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;tex
 /* ===================== DONNÉES ===================== */
 const PHRASE="IL EST PARMI NOUS";
 const REVEAL_FINAL="2026-12-17T21:00:00";   // après le temps fort du soir (à ajuster)
+const OPEN_HOUR="T09:00:00";                // le témoin du jour se débloque à 9h
 const LETTER_HOUR="T16:30:00";              // la lettre du jour s'affiche après la classe
 const DAYS=[
  {n:1,date:"2026-11-30",jour:"lundi 30 novembre",nom:"Rachel",titre:"Rachel, la voisine",lieu:"Nazareth",ic:"rachel",video:"videos/temoin-01.mp4",lettre:"I",
@@ -281,9 +282,9 @@ const DAYS=[
 /* ===================== ÉTAT ===================== */
 let preview=false;try{preview=localStorage.getItem("avent-apercu")==="1"}catch(e){}
 const now=()=>new Date();
-const isOpen=d=>preview||now()>=new Date(d.date+"T00:00:00");
+const isOpen=d=>preview||now()>=new Date(d.date+OPEN_HOUR);
 const letterShown=d=>preview||(d.n===14?now()>=new Date(REVEAL_FINAL):now()>=new Date(d.date+LETTER_HOUR));
-const todayN=()=>{if(preview)return 14;let t=0;for(const d of DAYS)if(now()>=new Date(d.date+"T00:00:00"))t=d.n;return t};
+const todayN=()=>{if(preview)return 14;let t=0;for(const d of DAYS)if(now()>=new Date(d.date+OPEN_HOUR))t=d.n;return t};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=id=>document.getElementById(id);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -546,12 +547,15 @@ function init(){
   if(preview){const b=document.createElement("button");b.className="previewbtn";b.textContent="Mode aperçu · quitter";b.onclick=()=>{try{localStorage.removeItem("avent-apercu")}catch(e){}preview=false;init()};document.body.appendChild(b)}
   route();
 }
-/* À l'arrivée sur le site : on ouvre directement le témoin du jour */
-if(!location.hash&&!preview&&todayN()>0)history.replaceState(null,"","#jour-"+todayN());
+/* À l'arrivée sur le site : on reste sur la carte, centrée sur la tuile du jour (voir tout en bas) */
 let clicks=0,ct;$("eb").addEventListener("click",()=>{clicks++;clearTimeout(ct);ct=setTimeout(()=>clicks=0,900);if(clicks>=3){clicks=0;preview=true;try{localStorage.setItem("avent-apercu","1")}catch(e){}init();tip("Mode aperçu : tous les jours sont ouverts")}});
 addEventListener("hashchange",route);
 init();
 if(!location.hash)setTimeout(()=>scrollToToday(true),600);
+/* Page restée ouverte : la tuile se débloque toute seule à 9h (et la lettre à l'heure prévue) */
+(function arm(){const t=now(),next=[];for(const d of DAYS){next.push(new Date(d.date+OPEN_HOUR),new Date(d.n===14?REVEAL_FINAL:d.date+LETTER_HOUR))}
+  const f=next.filter(x=>x>t).sort((a,b)=>a-b)[0];if(!f)return;
+  setTimeout(()=>{if(!$("ov").classList.contains("on")){init();scrollToToday(true)}else{updateCount()}arm()},Math.min(f-t+500,2147000000))})();
 </script>
 </body>
 </html>
