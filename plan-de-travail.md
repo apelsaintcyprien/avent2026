@@ -34,7 +34,7 @@ Le 17 au soir, au temps fort, on découvre la crèche et sa mangeoire vide, et l
 | 11 | lun. 14 déc. | L'étoile | Elle s'arrête sur un abri | N | Comptez les étoiles de votre couloir (maternelles : comptez leurs branches) |
 | 12 | mar. 15 déc. | L'aubergiste | Pas de place, l'abri des animaux | O | *Proposition :* personne tout seul, on fait une place à celui qui est seul à la récré ou à la cantine |
 | 13 | mer. 16 déc. | Benjamin, le berger | Lumière, chants, une grande nouvelle | U | Répétez votre chant de Noël |
-| 14 | jeu. 17 déc. | Le bœuf | La mangeoire est vide ! | S | Temps fort du soir : on découvre la crèche et le S derrière le bœuf, on ouvre le baluchon, les chants ; Père Claude conclut |
+| 14 | jeu. 17 déc. | Le bœuf | Rendez-vous ce soir à la cantine de Chachon | S | Temps fort du soir : on découvre la crèche et le S derrière le bœuf, on ouvre le baluchon, les chants ; Père Claude conclut |
 
 ## Retours de l'équipe (14 novembre)
 
@@ -161,7 +161,7 @@ Les énigmes sont facultatives : chaque enseignant est libre de s'en saisir ou n
 
 ### 14 · Le bœuf · jeudi 17 décembre, la crèche
 
-*Meuh… Vous voilà enfin ! Cette nuit, il y avait quelqu'un de tout, tout petit dans ma mangeoire. Mais ce matin… plus personne ! Où est-il passé ?*
+*Meuh… Vous voilà enfin ! Cette nuit, il s'est passé quelque chose d'extraordinaire… Rendez-vous ce soir à la cantine de Chachon pour découvrir ensemble de quoi il s'agit…*
 
 - **Cycle 1.** Regarde bien la crèche : qu'est-ce qui manque ?
 - **Cycle 2.** Rassemble tes 14 lettres et lis la phrase.
@@ -169,7 +169,7 @@ Les énigmes sont facultatives : chaque enseignant est libre de s'en saisir ou n
 
 ## Le final : la mangeoire vide
 
-1. Le 17 au soir, au temps fort, tout le monde se rassemble devant la crèche, encore cachée sous son drap. On passe la vidéo du bœuf : il y avait quelqu'un dans sa mangeoire… et ce matin, plus personne.
+1. Le 17 au soir, au temps fort, tout le monde se rassemble devant la crèche, encore cachée sous son drap. Le matin, la vidéo du bœuf a donné rendez-vous à tous, sans rien dévoiler.
 2. On soulève le drap : Marie, Joseph, l'âne, le bœuf, la guirlande, les étoiles, les cases pleines du calendrier… et la mangeoire vide. On laisse le temps de la surprise.
 3. On découvre la dernière lettre, le S, derrière le bœuf, puis on accroche les 14 lettres une à une jusqu'à lire **IL EST PARMI NOUS**.
 4. Vient la vraie question : « Comment peut-il être parmi nous, si la mangeoire est vide ? » On laisse les enfants chercher et proposer.
@@ -288,4 +288,4 @@ Vous ne devinerez jamais ce qui m'est arrivé ! Je m'appelle Benjamin, je suis b
 
 ### 14 · Le bœuf
 
-Meuh… Chut… parlez tout doucement. Vous voilà enfin, les enquêteurs ! Moi, c'est le bœuf. Je vis ici, dans l'abri. Cette nuit, il s'est passé quelque chose d'extraordinaire. Il y avait quelqu'un dans ma mangeoire. Quelqu'un de tout, tout petit… Mais ce matin… plus personne ! La mangeoire est vide ! Je l'ai cherché partout… Où est-il passé ? Vous avez vos quatorze lettres ? Alors approchez de la crèche… et ouvrez grand les yeux.
+Meuh… Vous voilà enfin ! Cette nuit, il s'est passé quelque chose d'extraordinaire… Rendez-vous ce soir à la cantine de Chachon pour découvrir ensemble de quoi il s'agit…
