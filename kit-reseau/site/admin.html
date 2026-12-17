@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réglages · Enquête de l'Avent</title>
+<style>
+@font-face{font-family:'Fredoka';font-weight:500;src:url(fonts/fredoka-500.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;src:url(fonts/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:700;src:url(fonts/fredoka-700.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;src:url(fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-600.woff2) format('woff2')}
+:root{--navy:#2b2860;--gold:#e6a92e;--red:#b5413a;--cream:#fdf5e4;--card:#fffaf0;--line:#ecdcb8;--brown:#8a5a2b;--green:#2f7a5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:34px;margin:0 0 4px;line-height:1.1}
+h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;margin:0 0 12px}
+.sub{color:var(--brown);margin:0 0 22px}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 18px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;font-family:Fredoka,sans-serif;font-weight:700;margin-right:8px}
+label{display:block;font-weight:500;margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:18px}
+.row>div{flex:1 1 200px}
+input[type=text],input[type=date],input[type=time],input[type=number]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wd{display:flex;gap:8px;flex-wrap:wrap}
+.wd label{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;margin:0;cursor:pointer}
+.help{font-size:14px;color:var(--brown);margin:6px 0 0}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.cal.w4{grid-template-columns:repeat(4,1fr)}
+.day{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:8px 8px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit;min-height:104px}
+.day b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px}
+.day .w{display:block;font-size:13px;margin-top:6px;line-height:1.35}
+.day.c0{background:#f3ece0;color:#9a8c78}
+.day.c2{border-color:var(--gold);background:#fff6dc}
+.day.fin{border-color:var(--red)}
+.day .tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;margin-top:5px}
+.c0 .tag{background:#e6dccb}.c1 .tag{background:#e3f1e8;color:var(--green)}.c2 .tag{background:var(--gold);color:#fff}
+.state{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:10px 14px;border-radius:12px;margin-top:14px}
+.state.ok{background:#e3f1e8;color:var(--green)}.state.ko{background:#fbe3df;color:var(--red)}
+button.main{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;padding:13px 26px;border:0;border-radius:999px;background:var(--gold);color:#fff;cursor:pointer}
+button.main[disabled]{background:#d9cfbd;cursor:not-allowed}
+button.ghost{font:inherit;font-weight:500;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-family:Fredoka,sans-serif;font-weight:600}
+#done{display:none;background:#e3f1e8;border-color:#b9dcc6}
+ol{margin:6px 0 0;padding-left:22px}
+@media print{section.noprint,button{display:none!important}body{background:#fff}section{border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Réglages de l'enquête</h1>
+<p class="sub">À faire une seule fois, avant de partager le dossier avec les classes. Utilisez de préférence Chrome ou Edge.</p>
+
+<section class="noprint">
+<h2><span class="num">1</span>Votre école</h2>
+<div class="row">
+  <div><label for="ecole">Nom de l'école</label><input type="text" id="ecole" placeholder="École Sainte-Marie"></div>
+  <div style="flex:0 1 160px"><label for="annee">Année</label><input type="number" id="annee" min="2026" max="2060"></div>
+</div>
+</section>
+
+<section class="noprint">
+<h2><span class="num">2</span>Vos dates</h2>
+<div class="row">
+  <div><label for="debut">Premier jour de l'enquête</label><input type="date" id="debut"><p class="help" id="aventhelp"></p></div>
+  <div><label for="fin">Jour du grand final (le bœuf)</label><input type="date" id="fin"><p class="help">En général le dernier jour de classe avant les vacances.</p></div>
+</div>
+<label style="margin-top:14px">Jours de classe dans la semaine</label>
+<div class="wd" id="wd"></div>
+</section>
+
+<section class="noprint">
+<h2><span class="num">3</span>Vos horaires</h2>
+<div class="row">
+  <div><label for="hmatin">Ouverture du témoin (matin)</label><input type="time" id="hmatin" value="09:00"></div>
+  <div><label for="haprem">Ouverture du 2<sup>e</sup> témoin (après-midi)</label><input type="time" id="haprem" value="13:30"><p class="help">Sert seulement les jours à deux témoins.</p></div>
+  <div><label for="hlettre">Affichage de la lettre</label><input type="time" id="hlettre" value="16:30"></div>
+  <div><label for="hfinal">Dernière lettre, après le final</label><input type="time" id="hfinal" value="17:00"></div>
+</div>
+</section>
+
+<section>
+<h2><span class="num">4</span>Le calendrier des 14 témoins</h2>
+<p class="help noprint" style="margin-top:0">Cliquez sur un jour pour changer : <b>1 témoin</b>, <b>2 témoins</b> (matin et après-midi) ou <b>pas de témoin</b> (sortie, journée particulière). Le dernier jour est toujours celui du bœuf.</p>
+<button class="ghost noprint" id="auto" type="button">Répartir automatiquement</button>
+<div class="cal" id="cal"></div>
+<div class="state" id="state"></div>
+<div id="recap" style="margin-top:16px"></div>
+</section>
+
+<section class="noprint">
+<h2><span class="num">5</span>Enregistrer</h2>
+<p style="margin-top:0">Le fichier <b>reglages.js</b> doit être enregistré dans le dossier <b>site</b>, à la place de celui qui s'y trouve.</p>
+<button class="main" id="save" type="button">Enregistrer les réglages</button>
+<button class="ghost" id="print" type="button" style="margin-left:10px">Imprimer le calendrier</button>
+</section>
+
+<section id="done" class="noprint">
+<h2>Réglages enregistrés</h2>
+<div id="donetext"></div>
+<p><a href="index.html" id="golink">Ouvrir l'enquête pour vérifier</a></p>
+</section>
+</main>
+
+<script src="reglages.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const NOMS=["Rachel","Père Claude","Le crieur","Le pêcheur","Bourricot","Tobie","Myriam","Élie","Le gardien","Anna","L'étoile","L'aubergiste","Benjamin","Le bœuf"];
+const JRS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],JC=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const long=d=>JRS[d.getDay()]+" "+(d.getDate()===1?"1er":d.getDate())+" "+MOIS[d.getMonth()];
+/* Premier dimanche de l'Avent : le 4e dimanche avant Noël */
+function avent(y){let d=new Date(y,11,25);do{d=add(d,-1)}while(d.getDay()!==0);return add(d,-21)}
+/* Dernier vendredi avant Noël : une proposition, à corriger selon le calendrier scolaire */
+function dernierVendredi(y){let d=new Date(y,11,24);while(d.getDay()!==5)d=add(d,-1);if(d.getDate()>=24)d=add(d,-7);return d}
+
+let counts={};   // date ISO -> 0, 1 ou 2 témoins
+const wdDefault=[1,2,4,5];
+function buildWd(sel){$("wd").innerHTML=[1,2,3,4,5].map(i=>`<label><input type="checkbox" value="${i}" ${sel.includes(i)?"checked":""}> ${JRS[i]}</label>`).join("");
+  $("wd").querySelectorAll("input").forEach(c=>c.onchange=()=>{autoFill()})}
+const weekdays=()=>[...$("wd").querySelectorAll("input:checked")].map(c=>+c.value);
+function classDays(){const a=$("debut").value,b=$("fin").value;if(!a||!b)return[];const s=parse(a),e=parse(b);if(e<s)return[];const w=weekdays(),out=[];
+  for(let d=s;d<=e;d=add(d,1)){if(w.includes(d.getDay()))out.push(iso(d))}
+  if(out.length&&out[out.length-1]!==b)out.push(b);   // le jour du final compte toujours
+  return out.slice(0,60)}
+function autoFill(){const days=classDays();counts={};if(!days.length){render();return}
+  const n=days.length;days.forEach(d=>counts[d]=1);
+  if(n>14){for(let i=13;i<n-1;i++)counts[days[i]]=0}            // jours en trop : sans témoin, juste avant le final
+  else if(n<14){let extra=14-n;const cand=days.slice(0,-1);       // jours à deux témoins, répartis régulièrement
+    if(extra>cand.length){render();return}
+    for(let k=0;k<extra;k++){const idx=Math.min(cand.length-1,Math.floor((k+0.5)*cand.length/extra));counts[cand[idx]]=2}}
+  render()}
+function total(){return Object.values(counts).reduce((a,b)=>a+b,0)}
+function schedule(){const days=classDays(),out=[];let n=0;
+  for(const d of days){const c=counts[d]??1;for(let k=0;k<c;k++){n++;if(n>14)break;
+    const aprem=(c===2&&k===1);out.push({n,date:d,ouverture:d+"T"+(aprem?$("haprem").value:$("hmatin").value)+":00",lettre:d+"T"+$("hlettre").value+":00",moment:c===2?(aprem?"après-midi":"matin"):""})}}
+  return out}
+function render(){const days=classDays(),cal=$("cal"),w=weekdays();cal.className="cal"+(w.length===4?" w4":"");cal.style.gridTemplateColumns=w.length?`repeat(${Math.min(5,Math.max(1,w.length))},1fr)`:"";
+  const sch=schedule();const byDate={};sch.forEach(t=>(byDate[t.date]=byDate[t.date]||[]).push(t));
+  cal.innerHTML=days.map((d,i)=>{const c=counts[d]??1,last=i===days.length-1,dt=parse(d),ts=byDate[d]||[];
+    return `<button type="button" class="day c${c}${last?" fin":""}" data-d="${d}" ${last?'data-last="1"':""} aria-label="${long(dt)} : ${c} témoin${c>1?"s":""}"><b>${JC[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()].length>4?MOIS[dt.getMonth()].slice(0,3)+".":MOIS[dt.getMonth()]}</b><span class="tag">${c===0?"pas de témoin":c===1?"1 témoin":"2 témoins"}</span><span class="w">${ts.map(t=>t.n+" · "+NOMS[t.n-1]).join("<br>")||"&nbsp;"}</span></button>`}).join("");
+  cal.querySelectorAll(".day").forEach(b=>b.onclick=()=>{const d=b.dataset.d;const c=counts[d]??1;counts[d]=b.dataset.last?(c===1?2:1):(c+1)%3;render()});
+  const t=total(),st=$("state");let ok=false;
+  if(!days.length){st.className="state ko";st.textContent="Indiquez le premier jour et le jour du final."}
+  else if(!w.length){st.className="state ko";st.textContent="Cochez au moins un jour de classe."}
+  else if(t<14){st.className="state ko";st.textContent=`Il manque ${14-t} témoin${14-t>1?"s":""} : passez ${14-t>1?"des jours":"un jour"} à « 2 témoins », ou commencez plus tôt.`}
+  else if(t>14){st.className="state ko";st.textContent=`Il y a ${t-14} témoin${t-14>1?"s":""} en trop : passez ${t-14>1?"des jours":"un jour"} à « pas de témoin ».`}
+  else if((counts[days[days.length-1]]??1)===0){st.className="state ko";st.textContent="Le jour du final doit avoir un témoin."}
+  else if(sch[13].date!==days[days.length-1]){st.className="state ko";st.textContent="Le bœuf doit tomber le jour du final."}
+  else{ok=true;st.className="state ok";st.textContent="Parfait : les 14 témoins sont placés, le bœuf arrive le "+long(parse(sch[13].date))+"."}
+  $("save").disabled=!ok;
+  $("recap").innerHTML=ok?`<table><thead><tr><th>N°</th><th>Témoin</th><th>Jour</th><th>Ouverture</th><th>Lettre affichée</th></tr></thead><tbody>${sch.map(t=>`<tr><td>${t.n}</td><td>${NOMS[t.n-1]}</td><td>${long(parse(t.date))}${t.moment?" ("+t.moment+")":""}</td><td>${t.ouverture.slice(11,16).replace(":"," h ")}</td><td>${t.n===14?"le "+long(parse($("fin").value))+" à "+$("hfinal").value.replace(":"," h "):t.lettre.slice(11,16).replace(":"," h ")}</td></tr>`).join("")}</tbody></table>`:""}
+function fileText(){const sch=schedule();const R={version:1,ecole:$("ecole").value.trim(),annee:+$("annee").value,joursDeClasse:weekdays(),final:$("fin").value+"T"+$("hfinal").value+":00",temoins:sch,compte:counts};
+  return "// Réglages de l'enquête de l'Avent. Fichier produit par admin.html : ne pas modifier à la main.\nwindow.REGLAGES="+JSON.stringify(R,null,1)+";\n"}
+async function save(){const txt=fileText();let how="";
+  if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:"reglages.js",types:[{description:"Réglages",accept:{"text/javascript":[".js"]}}]});const w=await h.createWritable();await w.write(txt);await w.close();how="picker"}catch(e){if(e&&e.name==="AbortError")return}}
+  if(!how){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download="reglages.js";document.body.appendChild(a);a.click();a.remove();how="download"}
+  $("done").style.display="block";
+  $("donetext").innerHTML=how==="picker"?"<p>Si vous avez bien choisi le dossier <b>site</b> et remplacé le fichier <b>reglages.js</b>, tout est prêt.</p><ol><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>":"<p>Le fichier <b>reglages.js</b> vient d'être téléchargé (dossier Téléchargements).</p><ol><li>Glissez-le dans le dossier <b>site</b> et acceptez de remplacer l'ancien.</li><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>";
+  $("done").scrollIntoView({behavior:"smooth"})}
+function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier dimanche de l'Avent "+y+" est le "+long(a)+".";
+  if(!keep){$("debut").value=iso(add(a,1));$("fin").value=iso(dernierVendredi(y))}}
+(function start(){const R=window.REGLAGES;const today=new Date();
+  if(R&&R.temoins&&R.temoins.length===14){$("ecole").value=R.ecole||"";$("annee").value=R.annee;buildWd(R.joursDeClasse||wdDefault);$("debut").value=R.temoins[0].date;$("fin").value=R.final.slice(0,10);
+    $("hmatin").value=R.temoins[0].ouverture.slice(11,16);$("hlettre").value=R.temoins[0].lettre.slice(11,16);$("hfinal").value=R.final.slice(11,16);const ap=R.temoins.find(t=>t.moment==="après-midi");if(ap)$("haprem").value=ap.ouverture.slice(11,16);
+    setYear(R.annee,true);counts=Object.assign({},R.compte||{});render()}
+  else{const y=today>new Date(today.getFullYear(),11,20)?today.getFullYear()+1:today.getFullYear();$("annee").value=y;buildWd(wdDefault);setYear(y,false);autoFill()}
+  $("annee").onchange=()=>{const y=+$("annee").value;if(y>=2026&&y<=2060){setYear(y,false);autoFill()}};
+  ["debut","fin"].forEach(i=>$(i).onchange=autoFill);["hmatin","haprem","hlettre","hfinal"].forEach(i=>$(i).onchange=render);
+  $("auto").onclick=autoFill;$("save").onclick=save;$("print").onclick=()=>print()})();
+</script>
+</body>
+</html>
