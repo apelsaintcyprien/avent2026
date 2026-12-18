@@ -61,6 +61,13 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .mini a,.mini button{font-size:13px;font-weight:500;text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}
 .mini a:hover,.mini button:hover{border-color:var(--gold)}
+/* enquête en plein écran */
+#play{position:fixed;inset:0;z-index:15;display:none;background:#1b1840}
+#play iframe{width:100%;height:100%;border:0;display:block}
+body.play #play{display:block}body.play{overflow:hidden}
+#gear{position:fixed;z-index:16;right:22px;bottom:92px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,240,.55);color:#2b2860;display:none;place-items:center;opacity:.55;transition:opacity .2s,background .2s}
+#gear:hover,#gear:focus-visible{opacity:1;background:#fffaf0}
+body.play #gear{display:grid}
 /* visionneuse */
 #viewer{position:fixed;inset:0;z-index:20;background:var(--cream);display:none;flex-direction:column}
 #viewer.on{display:flex}
@@ -75,6 +82,8 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 @media(max-width:640px){.step{grid-template-columns:1fr}.topnav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.doc{transition:none}}
 </style>
+<script>window.REGLAGES=null</script>
+<script src="site/reglages.js"></script>
 </head>
 <body>
 <div class="top">
@@ -137,9 +146,9 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
     <div class="n">4</div>
     <div>
       <h2>Lancer l'enquête</h2>
-      <p>La carte du voyage et les témoins. C'est cette page que les classes ouvrent chaque jour. Elle s'ouvre dans un nouvel onglet.</p>
+      <p>La carte du voyage et les témoins. C'est cette page que les classes ouvrent chaque jour. Une fois l'enquête réglée, elle s'affiche directement à l'ouverture du dossier : la roue crantée, en bas à droite, ramène à ce menu.</p>
       <div class="btns">
-        <a class="btn" href="site/index.html" target="_blank" rel="noopener">Ouvrir l'enquête</a>
+        <a class="btn" href="#enquete">Ouvrir l'enquête</a>
       </div>
     </div>
   </div>
@@ -161,6 +170,9 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 </section>
 
 </main>
+
+<div id="play"></div>
+<button id="gear" title="Menu : réglages, documents, impressions" aria-label="Ouvrir le menu : réglages, documents, impressions"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 
 <!-- ===================== VISIONNEUSE ===================== -->
 <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vttl">
@@ -196,7 +208,11 @@ $("g-documents").innerHTML=DOCS.map(card).join("");
 $("g-imprimer").innerHTML=PRINT.map(card).join("");
 
 /* --- navigation entre rubriques --- */
-function show(){let v=(location.hash||"#accueil").slice(1);if(!TITLES[v])v="accueil";
+const REGLE=!!window.REGLAGES;
+function show(){let v=location.hash.slice(1);if(!v)v=REGLE?"enquete":"accueil";if(v!=="enquete"&&!TITLES[v])v="accueil";
+  const pl=v==="enquete",box=$("play");document.body.classList.toggle("play",pl);
+  if(pl){if(!box.firstChild)box.innerHTML='<iframe src="site/index.html" title="L\'enquête de l\'Avent" allow="fullscreen" allowfullscreen></iframe>';document.title="L'enquête de l'Avent";return}
+  box.innerHTML="";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".topnav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
   document.body.classList.toggle("sub",v!=="accueil");
@@ -214,6 +230,7 @@ function openDoc(f,title){lastFocus=document.activeElement;const st=$("vstage");
 function closeDoc(){$("viewer").classList.remove("on");$("vstage").innerHTML="";document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){e.preventDefault();openDoc(b.dataset.open,b.dataset.title||"")}});
 $("vback").onclick=closeDoc;
+$("gear").onclick=()=>{location.hash="#accueil"};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("viewer").classList.contains("on"))closeDoc()});
 show();
 </script>
