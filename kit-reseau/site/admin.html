@@ -47,6 +47,14 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 th{font-family:Fredoka,sans-serif;font-weight:600}
 #done{display:none;background:#e3f1e8;border-color:#b9dcc6}
+#range{position:fixed;inset:0;z-index:50;background:rgba(43,40,96,.55);display:none;align-items:center;justify-content:center;padding:18px}
+#range.on{display:flex}
+.rangebox{background:#fffaf0;border-radius:20px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:26px 28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.rangebox h2{margin-top:0}.rangebox ol{padding-left:22px}.rangebox li{margin:8px 0}.rangebox .small{font-size:13.5px;color:var(--brown)}
+.rangebtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#rangeres{font-weight:600;border-radius:12px;padding:0;margin:10px 0 0}
+#rangeres.ok{background:#e3f1e8;border:1.5px solid #b9dcc6;padding:10px 14px;color:#1f5c43}
+#rangeres.ko{background:#fde8e4;border:1.5px solid #b5413a;padding:10px 14px;color:#8a2a24}
 .backlink{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-weight:500;text-decoration:none;color:var(--navy);margin-bottom:18px}
 .after{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.after a{text-decoration:none}
 ol{margin:6px 0 0;padding-left:22px}
@@ -105,6 +113,19 @@ ol{margin:6px 0 0;padding-left:22px}
 </section>
 
 <p id="wrong" class="noprint" style="display:none;background:#fde8e4;border:1.5px solid #b5413a;border-radius:12px;padding:12px 16px"><b>Ce n'est pas le bon dossier.</b> Cliquez de nouveau sur « Enregistrer les réglages » et choisissez le dossier de l'enquête : celui qui contient <b>COMMENCER-ICI.html</b>.</p>
+<div id="range" class="noprint" role="dialog" aria-modal="true" aria-labelledby="rangetitle">
+<div class="rangebox">
+<h2 id="rangetitle">Dernière étape : ranger le fichier</h2>
+<p>Ce navigateur ne peut pas écrire dans un dossier. Le fichier <b>reglages.js</b> vient donc d'être téléchargé : il reste à le mettre à sa place.</p>
+<ol>
+<li>Ouvrez votre dossier <b>Téléchargements</b> : le fichier s'appelle <b>reglages.js</b>.</li>
+<li>Glissez-le dans le dossier <b>site</b> de l'enquête et choisissez <b>Remplacer</b>.</li>
+<li>Revenez ici et cliquez sur <b>Vérifier</b>.</li>
+</ol>
+<p class="small">Si le fichier s'appelle « reglages (1).js » ou « reglages-2.js », renommez-le en <b>reglages.js</b> avant de le glisser. Avec Chrome ou Edge, tout ceci est automatique.</p>
+<p id="rangeres" role="status"></p>
+<div class="rangebtns"><button class="main" id="verif" type="button">Vérifier</button><button class="ghost" id="redl" type="button">Télécharger à nouveau</button><button class="ghost" id="rangeclose" type="button">Fermer</button></div>
+</div></div>
 <section id="done" class="noprint">
 <h2 id="donetitle">Réglages enregistrés</h2>
 <div id="donetext"></div>
@@ -181,10 +202,21 @@ async function save(){const txt=fileText();let how="",pb="";
         else{$("wrong").style.display="block";$("wrong").scrollIntoView({behavior:"smooth",block:"center"});return}}
       catch(e){if(e&&e.name==="AbortError")return;pb=(e&&e.name)||"erreur";break}}}
   $("wrong").style.display="none";
-  if(!how){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download="reglages.js";document.body.appendChild(a);a.click();a.remove();how="download"}
-  $("done").style.display="block";$("donetitle").textContent=how==="direct"?"Réglages enregistrés dans le dossier":"Encore un geste : ranger le fichier";
-  $("donetext").innerHTML=how==="direct"?"<p><b>C'est fait.</b> Les réglages sont écrits au bon endroit (dossier <b>site</b>, fichier <b>reglages.js</b>) et ont été relus pour vérification.</p><ol><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>":"<p>Ce navigateur ne permet pas à une page d'écrire dans un dossier"+(pb?" ("+pb+")":"")+" : le fichier <b>reglages.js</b> vient donc d'être téléchargé (dossier Téléchargements).</p><ol><li>Glissez-le dans le dossier <b>site</b> et acceptez de remplacer l'ancien.</li><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol><p>Pour un enregistrement direct, sans rien déplacer, ouvrez cette page avec <b>Chrome</b> ou <b>Edge</b>.</p>";
+  if(!how){ // navigateur sans écriture directe : on affiche d'abord la marche à suivre, puis on télécharge
+    attendu=JSON.stringify(JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)));dernier=txt;
+    $("rangeres").textContent="";$("rangeres").className="";$("range").classList.add("on");$("verif").focus();telecharger(txt);return}
+  fini("<p><b>C'est fait.</b> Les réglages sont écrits au bon endroit (dossier <b>site</b>, fichier <b>reglages.js</b>) et ont été relus pour vérification.</p>")}
+let attendu="",dernier="";
+function telecharger(txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/octet-stream"}));a.download="reglages.js";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}
+function fini(intro){$("range").classList.remove("on");$("done").style.display="block";$("donetitle").textContent="Réglages enregistrés dans le dossier";
+  $("donetext").innerHTML=intro+"<ol><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>";
   $("done").scrollIntoView({behavior:"smooth"})}
+function verifier(){const r=$("rangeres");r.className="";r.textContent="Vérification…";const avant=window.REGLAGES;window.REGLAGES=undefined;
+  const sc=document.createElement("script");sc.src="reglages.js?v="+Date.now();
+  const fin=ok=>{sc.remove();const lu=window.REGLAGES;if(lu===undefined)window.REGLAGES=avant;
+    if(ok&&lu&&JSON.stringify(lu)===attendu){fini("<p><b>C'est vérifié.</b> Le fichier <b>reglages.js</b> est bien rangé dans le dossier <b>site</b>.</p>")}
+    else{r.className="ko";r.textContent=lu?"Pas encore : le fichier du dossier « site » contient d'anciens réglages. Glissez-y le fichier téléchargé et choisissez Remplacer.":"Pas encore : le dossier « site » contient toujours le fichier d'origine. Glissez-y le fichier téléchargé et choisissez Remplacer."}};
+  sc.onload=()=>fin(true);sc.onerror=()=>fin(false);document.head.appendChild(sc)}
 function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier dimanche de l'Avent "+y+" est le "+long(a)+".";
   if(!keep){$("debut").value=iso(add(a,1));$("fin").value=iso(dernierVendredi(y))}}
 (function start(){const R=window.REGLAGES;const today=new Date();
@@ -195,6 +227,7 @@ function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier
   $("annee").onchange=()=>{const y=+$("annee").value;if(y>=2026&&y<=2060){setYear(y,false);autoFill()}};
   ["debut","fin"].forEach(i=>$(i).onchange=autoFill);["hmatin","haprem","hlettre","hfinal"].forEach(i=>$(i).onchange=render);
   $("savehelp").innerHTML=window.showDirectoryPicker?"Une fenêtre va s'ouvrir : choisissez le dossier de l'enquête (celui qui contient <b>COMMENCER-ICI.html</b>) et autorisez la modification. Les réglages s'y enregistrent directement.":"Avec ce navigateur, le fichier de réglages sera téléchargé et il faudra le glisser dans le dossier <b>site</b>. Avec <b>Chrome</b> ou <b>Edge</b>, il s'enregistre directement au bon endroit.";
+  $("verif").onclick=verifier;$("redl").onclick=()=>telecharger(dernier);$("rangeclose").onclick=()=>$("range").classList.remove("on");
   $("auto").onclick=autoFill;$("save").onclick=save;$("print").onclick=()=>print()})();
 </script>
 </body>
