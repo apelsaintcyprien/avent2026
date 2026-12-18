@@ -66,12 +66,13 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 #play iframe{width:100%;height:100%;border:0;display:block}
 body.play #play{display:block}body.play{overflow:hidden}
 #gear{position:fixed;z-index:16;right:30px;top:16px;width:38px;height:38px;border-radius:50%;border:2px solid #e6a92e;background:#fdf2e0;color:#2b2860;display:none;place-items:center;box-shadow:0 3px 0 rgba(43,40,96,.28),0 6px 14px rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
-#gear svg:not(.ring){width:20px;height:20px;transition:transform .4s}
+#gear{padding:0;line-height:0}
+#gear svg:not(.ring){position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;display:block;transition:transform .4s}
 #gear:hover svg:not(.ring),#gear:focus-visible svg:not(.ring){transform:rotate(60deg)}
 body.play #gear{display:grid}
 body.play.fiche #gear{display:none}
 #gear{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#gear .ring{position:absolute;inset:-7px;width:48px;height:48px;transform:rotate(-90deg);pointer-events:none}
+#gear .ring{position:absolute;left:50%;top:50%;margin:-24px 0 0 -24px;width:48px;height:48px;transform:rotate(-90deg);pointer-events:none}
 #gear .ring circle{fill:none;stroke:#b5413a;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:138.3;stroke-dashoffset:138.3}
 #gear.hold{transform:translateY(2px);box-shadow:0 1px 0 rgba(43,40,96,.28),0 3px 8px rgba(0,0,0,.18)}
 #gear.hold .ring circle{transition:stroke-dashoffset 1.2s linear;stroke-dashoffset:0}
