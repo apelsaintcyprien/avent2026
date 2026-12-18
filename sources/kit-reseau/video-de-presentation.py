@@ -32,14 +32,14 @@ still('s_carnet',S+'v_carnet.png',"Les lettres forment peu à peu un message mys
 still('s_admin',S+'v_admin2.png',"Chaque école règle ses dates : tout s'adapte")
 # planche des impressions
 subprocess.run(['pdftoppm','-r','50','-png','-singlefile','/home/claude/kit/enquete-de-lavent/a-imprimer/planche-des-personnages-A4.pdf','pp1'],check=True)
-subprocess.run(['pdftoppm','-r','26','-png','-singlefile','/home/claude/kit/enquete-de-lavent/a-imprimer/affiche-de-la-route-A2.pdf','pp2'],check=True)
+subprocess.run(['pdftoppm','-r','37','-png','-singlefile','/home/claude/kit/enquete-de-lavent/a-imprimer/affiche-de-la-route-A3.pdf','pp2'],check=True)
 subprocess.run(['pdftoppm','-r','36','-png','-f','9','-l','10','/home/claude/kit/enquete-de-lavent/a-imprimer/affiches-des-temoins-A3-recto-verso.pdf','pp3'],check=True)
 bg=Image.new('RGBA',(1920,1080),(253,245,228,255)); H_=560
 ims=[Image.open(f).convert('RGBA') for f in ('pp2.png','pp1.png','pp3-09.png','pp3-10.png')]; ims=[i.resize((int(i.width*H_/i.height),H_),Image.LANCZOS) for i in ims]
 x=(1920-sum(i.width for i in ims)-44*3)//2
 for i in ims:
     sh=Image.new('RGBA',(i.width+16,i.height+16),(90,60,20,50)); bg.alpha_composite(sh,(x-2,326)); bg.alpha_composite(i,(x,320)); x+=i.width+44
-print('largeur occupée',x); bg.alpha_composite(caption("Affiches, personnages de 58 cm, pions : tout est prêt à imprimer")); bg.convert('RGB').save('s_print.png')
+print('largeur occupée',x); bg.alpha_composite(caption("Affiches, personnages à découper, pions : tout s'imprime en A3 ou A4")); bg.convert('RGB').save('s_print.png')
 ENC=['-c:v','libx264','-pix_fmt','yuv420p','-r','30','-crf','19','-preset','medium','-c:a','aac','-b:a','160k','-ar','48000','-ac','2']
 def seg_still(name,png,dur):
     subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t',str(dur),'-i',png,'-f','lavfi','-t',str(dur),'-i','anullsrc=r=48000:cl=stereo','-vf',f'scale=1920:1080,fade=t=in:st=0:d=0.4,fade=t=out:st={dur-0.4}:d=0.4,format=yuv420p']+ENC+['-shortest',name],check=True)

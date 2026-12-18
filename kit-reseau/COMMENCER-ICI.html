@@ -82,7 +82,6 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
     <a href="#accueil" data-v="accueil">Accueil</a>
     <a href="#documents" data-v="documents">Documents</a>
     <a href="#imprimer" data-v="imprimer">À imprimer</a>
-    <a href="#personnages" data-v="personnages">Personnages en pied</a>
   </nav>
 </div>
 
@@ -123,7 +122,7 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
     <div class="n">3</div>
     <div>
       <h2>Préparer : lire et imprimer</h2>
-      <p>Le dossier des enseignants donne le déroulé, les énigmes et leurs réponses. Les affiches, les pions et les personnages sont prêts à imprimer.</p>
+      <p>Le dossier des enseignants donne le déroulé, les énigmes et leurs réponses. Les affiches, les pions et les personnages à découper sont prêts à imprimer, en A3 ou en A4.</p>
       <div class="btns">
         <button class="btn" data-open="documents/2-dossier-des-enseignants.pdf" data-title="Dossier des enseignants">Dossier des enseignants</button>
         <a class="btn ghost" href="#imprimer">Voir tout ce qui s'imprime</a>
@@ -153,20 +152,11 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 <!-- ===================== À IMPRIMER ===================== -->
 <section class="view" id="v-imprimer">
   <h1>À imprimer</h1>
-  <p class="lead">Chaque fichier s'ouvre ici pour vérification, puis s'imprime depuis la visionneuse ou depuis le dossier <b>a-imprimer</b>.</p>
+  <p class="lead">Tout s'imprime en A3 ou en A4. Chaque fichier s'ouvre ici pour vérification, puis s'imprime depuis la visionneuse ou depuis le dossier <b>a-imprimer</b>.</p>
   <div class="grid" id="g-imprimer"></div>
+  <div class="note"><b>Bon à savoir.</b> Les grands personnages (58 cm) et la crèche réalisés par l'école d'origine peuvent être mis à disposition. Renseignez-vous auprès de la personne qui vous a transmis ce dossier.</div>
 </section>
 
-<!-- ===================== PERSONNAGES EN PIED ===================== -->
-<section class="view" id="v-personnages">
-  <h1>Personnages en pied</h1>
-  <p class="lead">Seize personnages de 58 cm à imprimer et à découper, plus leurs pieds à emboîter. Chaque planche mesure 40 × 60 cm.</p>
-  <div class="note">Pour chaque personnage : <b>Aperçu</b> montre le tracé de découpe en rose, <b>Impression</b> est le fichier à imprimer, <b>Tracé</b> est le fichier DXF pour une table de découpe. La planche de pieds est à tirer deux fois. Les encoches sont prévues pour un support de 5 mm.</div>
-  <div class="grid" id="g-personnages"></div>
-  <h2 class="sect">Panneaux de 80 × 120 cm</h2>
-  <p style="margin-top:0">Les mêmes planches, assemblées par quatre, pour imprimer directement sur de grands panneaux.</p>
-  <div class="mini" id="g-panneaux"></div>
-</section>
 </main>
 
 <!-- ===================== VISIONNEUSE ===================== -->
@@ -181,8 +171,8 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 
 <script>
 const $=id=>document.getElementById(id);
-const TITLES={accueil:"L'enquête de l'Avent",documents:"Documents",imprimer:"À imprimer",personnages:"Personnages en pied"};
-const PARENT={documents:"accueil",imprimer:"accueil",personnages:"imprimer"};
+const TITLES={accueil:"L'enquête de l'Avent",documents:"Documents",imprimer:"À imprimer"};
+const PARENT={documents:"accueil",imprimer:"accueil"};
 const DOCS=[
  {f:"documents/video-de-presentation.mp4",t:"Vidéo de présentation",d:"Le projet en une minute.",th:"documents/apercus/video.jpg",video:1},
  {f:"documents/1-dossier-de-presentation.pdf",t:"Dossier de présentation",d:"Pour les chefs d'établissement et les équipes : le projet, son intérêt, ce qu'il faut prévoir.",th:"documents/apercus/presentation.jpg"},
@@ -190,21 +180,16 @@ const DOCS=[
  {f:"documents/3-notice-installation.pdf",t:"Notice d'installation",d:"Les trois étapes pour régler et partager le dossier.",th:"documents/apercus/notice.jpg"}];
 const PRINT=[
  {f:"a-imprimer/affiches-des-temoins-A3-recto-verso.pdf",t:"Affiches des témoins",d:"A3, recto verso : le témoin d'un côté, sa lettre de l'autre. 28 pages.",th:"a-imprimer/apercus/affiches.jpg"},
- {f:"a-imprimer/affiche-de-la-route-A2.pdf",t:"Affiche de la route",d:"A2 : le chemin de Nazareth à Bethléem, pour suivre l'enquête en classe.",th:"a-imprimer/apercus/route.jpg"},
+ {f:"a-imprimer/affiche-de-la-route-A3.pdf",t:"Affiche de la route",d:"A3 : le chemin de Nazareth à Bethléem, pour suivre l'enquête en classe.",th:"a-imprimer/apercus/route.jpg"},
  {f:"a-imprimer/pions-marie-et-joseph-A4.pdf",t:"Pions de Marie et Joseph",d:"A4 : les pions à déplacer sur l'affiche de la route.",th:"a-imprimer/apercus/pions.jpg"},
  {f:"a-imprimer/planche-des-personnages-A4.pdf",t:"Planche des personnages",d:"A4 : tous les personnages, leur nom et leur rôle.",th:"a-imprimer/apercus/planche.jpg"},
- {go:"personnages",t:"Personnages en pied",d:"58 cm, à découper, avec leurs tracés. Seize personnages.",th:"a-imprimer/apercus/perso-01-rachel.jpg"}];
-const PERSOS=[["01-rachel","Rachel"],["02-pere-claude","Père Claude"],["03-crieur","Le crieur"],["04-pecheur","Le pêcheur"],["05-bourricot","Bourricot"],["06-tobie","Tobie"],["07-myriam","Myriam"],["08-elie","Élie"],["09-gardien","Le gardien"],["10-anna","Anna"],["11-etoile","L'étoile"],["12-aubergiste","L'aubergiste"],["13-benjamin","Benjamin"],["14-boeuf","Le bœuf"],["15-marie","Marie"],["16-joseph","Joseph"],["17-pieds","Les pieds (à tirer 2 fois)"]];
-const PP="a-imprimer/personnages-en-pied-58cm/";
+ {f:"a-imprimer/personnages-a-decouper-A3.pdf",t:"Personnages à découper",d:"A3 : les 14 témoins, Marie et Joseph, un par page, avec des pointillés de découpe. 16 pages.",th:"a-imprimer/apercus/personnages.jpg"}];
 const playIcon='<span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>';
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 function card(x){const inner=`<span class="th"><img src="${x.th}" alt="" loading="lazy">${x.video?playIcon:""}</span><span class="tx"><h3>${esc(x.t)}</h3><span>${esc(x.d)}</span></span>`;
   return x.go?`<a class="doc" href="#${x.go}">${inner}</a>`:`<button class="doc" data-open="${x.f}" data-title="${esc(x.t)}">${inner}</button>`}
 $("g-documents").innerHTML=DOCS.map(card).join("");
 $("g-imprimer").innerHTML=PRINT.map(card).join("");
-$("g-personnages").innerHTML=PERSOS.map(([id,nom])=>{const b=PP+"planches-40x60/"+id;
-  return `<div class="doc"><button class="th" style="border:0;cursor:pointer" data-open="${b}-apercu-decoupe.pdf" data-title="${esc(nom)} · aperçu de découpe" aria-label="Aperçu de ${esc(nom)}"><img src="a-imprimer/apercus/perso-${id}.jpg" alt="" loading="lazy"></button><span class="tx"><h3>${esc(nom)}</h3><span class="mini"><button data-open="${b}-apercu-decoupe.pdf" data-title="${esc(nom)} · aperçu de découpe">Aperçu</button><button data-open="${b}-impression.pdf" data-title="${esc(nom)} · impression">Impression</button><a href="${b}-decoupe.dxf" download>Tracé</a></span></span></div>`}).join("");
-$("g-panneaux").innerHTML=[1,2,3,4,5].map(i=>`<button data-open="${PP}panneaux-80x120/panneau-${i}-impression-80x120.pdf" data-title="Panneau ${i} · 80 × 120 cm">Panneau ${i}${i===5?" (pieds)":""}</button>`).join("");
 
 /* --- navigation entre rubriques --- */
 function show(){let v=(location.hash||"#accueil").slice(1);if(!TITLES[v])v="accueil";
