@@ -560,5 +560,6 @@ if(!location.hash)setTimeout(()=>scrollToToday(true),600);
   const f=next.filter(x=>x>t).sort((a,b)=>a-b)[0];if(!f)return;
   setTimeout(()=>{if(!$("ov").classList.contains("on")){init();scrollToToday(true)}else{updateCount()}arm()},Math.min(f-t+500,2147000000))})();
 </script>
+<script>(function(){var o=document.getElementById("ov");if(!o||parent===window)return;function t(){try{parent.postMessage({avent:"avent-fiche",open:o.classList.contains("on")},"*")}catch(e){}}new MutationObserver(t).observe(o,{attributes:true,attributeFilter:["class"]});t()})()</script>
 </body>
 </html>

@@ -65,9 +65,17 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 #play{position:fixed;inset:0;z-index:15;display:none;background:#1b1840}
 #play iframe{width:100%;height:100%;border:0;display:block}
 body.play #play{display:block}body.play{overflow:hidden}
-#gear{position:fixed;z-index:16;right:22px;bottom:92px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,240,.55);color:#2b2860;display:none;place-items:center;opacity:.55;transition:opacity .2s,background .2s}
+#gear{position:fixed;z-index:16;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,240,.55);color:#2b2860;display:none;place-items:center;opacity:.55;transition:opacity .2s,background .2s}
 #gear:hover,#gear:focus-visible{opacity:1;background:#fffaf0}
 body.play #gear{display:grid}
+body.play.fiche #gear{display:none}
+#gear{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#gear .ring{position:absolute;inset:-4px;width:48px;height:48px;transform:rotate(-90deg);pointer-events:none}
+#gear .ring circle{fill:none;stroke:#e6a92e;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:138.3;stroke-dashoffset:138.3}
+#gear.hold{opacity:1;background:#fffaf0}
+#gear.hold .ring circle{transition:stroke-dashoffset 1.2s linear;stroke-dashoffset:0}
+#geartip{position:fixed;z-index:16;right:66px;top:20px;background:#fffaf0;color:#2b2860;font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#geartip.on{opacity:1}
 /* visionneuse */
 #viewer{position:fixed;inset:0;z-index:20;background:var(--cream);display:none;flex-direction:column}
 #viewer.on{display:flex}
@@ -146,7 +154,7 @@ body.play #gear{display:grid}
     <div class="n">4</div>
     <div>
       <h2>Lancer l'enquête</h2>
-      <p>La carte du voyage et les témoins. C'est cette page que les classes ouvrent chaque jour. Une fois l'enquête réglée, elle s'affiche directement à l'ouverture du dossier : la roue crantée, en bas à droite, ramène à ce menu.</p>
+      <p>La carte du voyage et les témoins. C'est cette page que les classes ouvrent chaque jour. Une fois l'enquête réglée, elle s'affiche directement à l'ouverture du dossier : la roue crantée, en haut à droite, ramène à ce menu (appui maintenu).</p>
       <div class="btns">
         <a class="btn" href="#enquete">Ouvrir l'enquête</a>
       </div>
@@ -172,7 +180,8 @@ body.play #gear{display:grid}
 </main>
 
 <div id="play"></div>
-<button id="gear" title="Menu : réglages, documents, impressions" aria-label="Ouvrir le menu : réglages, documents, impressions"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<button id="gear" title="Menu : réglages, documents, impressions" aria-label="Ouvrir le menu : réglages, documents, impressions (maintenir appuyé)"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<div id="geartip" role="status">Maintenez appuyé pour ouvrir le menu</div>
 
 <!-- ===================== VISIONNEUSE ===================== -->
 <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vttl">
@@ -210,7 +219,7 @@ $("g-imprimer").innerHTML=PRINT.map(card).join("");
 /* --- navigation entre rubriques --- */
 const REGLE=!!window.REGLAGES;
 function show(){let v=location.hash.slice(1);if(!v)v=REGLE?"enquete":"accueil";if(v!=="enquete"&&!TITLES[v])v="accueil";
-  const pl=v==="enquete",box=$("play");document.body.classList.toggle("play",pl);
+  const pl=v==="enquete",box=$("play");if(!pl)document.body.classList.remove("fiche");document.body.classList.toggle("play",pl);
   if(pl){if(!box.firstChild)box.innerHTML='<iframe src="site/index.html" title="L\'enquête de l\'Avent" allow="fullscreen" allowfullscreen></iframe>';document.title="L'enquête de l'Avent";return}
   box.innerHTML="";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
@@ -230,7 +239,16 @@ function openDoc(f,title){lastFocus=document.activeElement;const st=$("vstage");
 function closeDoc(){$("viewer").classList.remove("on");$("vstage").innerHTML="";document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){e.preventDefault();openDoc(b.dataset.open,b.dataset.title||"")}});
 $("vback").onclick=closeDoc;
-$("gear").onclick=()=>{location.hash="#accueil"};
+(()=>{const g=$("gear"),tip=$("geartip");let t=null,tt=null;
+  const stop=()=>{clearTimeout(t);t=null;g.classList.remove("hold")};
+  g.addEventListener("pointerdown",e=>{e.preventDefault();g.classList.add("hold");tip.classList.remove("on");t=setTimeout(()=>{stop();location.hash="#accueil"},1200)});
+  g.addEventListener("pointerup",()=>{if(t){stop();tip.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove("on"),2200)}});
+  for(const x of["pointerleave","pointercancel"])g.addEventListener(x,stop);
+  g.addEventListener("contextmenu",e=>e.preventDefault());
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.hash="#accueil"}});
+  addEventListener("message",e=>{if(e.data&&e.data.avent==="avent-fiche"){document.body.classList.toggle("fiche",!!e.data.open);if(e.data.open){stop();tip.classList.remove("on")}}});
+})();
+
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("viewer").classList.contains("on"))closeDoc()});
 show();
 </script>
