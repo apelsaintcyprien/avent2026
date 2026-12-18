@@ -133,7 +133,7 @@ ol{margin:6px 0 0;padding-left:22px}
 </section>
 </main>
 
-<script src="reglages.js"></script>
+<script src="reglages.js" charset="utf-8"></script>
 <script>
 const $=id=>document.getElementById(id);
 const NOMS=["Rachel","Père Claude","Le crieur","Le pêcheur","Bourricot","Tobie","Myriam","Élie","Le gardien","Anna","L'étoile","L'aubergiste","Benjamin","Le bœuf"];
@@ -185,7 +185,10 @@ function render(){const days=classDays(),cal=$("cal"),w=weekdays();cal.className
   $("save").disabled=!ok;
   $("recap").innerHTML=ok?`<table><thead><tr><th>N°</th><th>Témoin</th><th>Jour</th><th>Ouverture</th><th>Lettre affichée</th></tr></thead><tbody>${sch.map(t=>`<tr><td>${t.n}</td><td>${NOMS[t.n-1]}</td><td>${long(parse(t.date))}${t.moment?" ("+t.moment+")":""}</td><td>${t.ouverture.slice(11,16).replace(":"," h ")}</td><td>${t.n===14?"le "+long(parse($("fin").value))+" à "+$("hfinal").value.replace(":"," h "):t.lettre.slice(11,16).replace(":"," h ")}</td></tr>`).join("")}</tbody></table>`:""}
 function fileText(){const sch=schedule();const R={version:1,ecole:$("ecole").value.trim(),annee:+$("annee").value,joursDeClasse:weekdays(),final:$("fin").value+"T"+$("hfinal").value+":00",temoins:sch,compte:counts};
-  return "// Réglages de l'enquête de l'Avent. Fichier produit par admin.html : ne pas modifier à la main.\nwindow.REGLAGES="+JSON.stringify(R,null,1)+";\n"}
+  const d=new Date(),z=n=>String(n).padStart(2,"0");R.enregistre=d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+"T"+z(d.getHours())+":"+z(d.getMinutes())+":"+z(d.getSeconds());
+  // lettres accentuées écrites en \uXXXX : le fichier se lit pareil quel que soit le navigateur
+  const js=JSON.stringify(R,null,1).replace(/[\u0080-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+  return "// Reglages de l'enquete de l'Avent. Fichier produit par admin.html : ne pas modifier a la main.\nwindow.REGLAGES="+js+";\n"}
 async function ecrire(dir,txt){ // dir = le dossier de l'enquête, ou son sous-dossier "site"
   let site=null;
   try{await dir.getFileHandle("admin.html");site=dir}catch(e){}
@@ -211,11 +214,15 @@ function telecharger(txt){const a=document.createElement("a");a.href=URL.createO
 function fini(intro){$("range").classList.remove("on");$("done").style.display="block";$("donetitle").textContent="Réglages enregistrés dans le dossier";
   $("donetext").innerHTML=intro+"<ol><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>";
   $("done").scrollIntoView({behavior:"smooth"})}
+const sansDate=o=>{const c=Object.assign({},o);delete c.enregistre;return JSON.stringify(c)};
+const heure=t=>t?(t.slice(8,10)+"/"+t.slice(5,7)+" à "+t.slice(11,13)+" h "+t.slice(14,16)+" et "+t.slice(17,19)+" s"):"";
 function verifier(){const r=$("rangeres");r.className="";r.textContent="Vérification…";const avant=window.REGLAGES;window.REGLAGES=undefined;
-  const sc=document.createElement("script");sc.src="reglages.js?v="+Date.now();
-  const fin=ok=>{sc.remove();const lu=window.REGLAGES;if(lu===undefined)window.REGLAGES=avant;
-    if(ok&&lu&&JSON.stringify(lu)===attendu){fini("<p><b>C'est vérifié.</b> Le fichier <b>reglages.js</b> est bien rangé dans le dossier <b>site</b>.</p>")}
-    else{r.className="ko";r.textContent=lu?"Pas encore : le fichier du dossier « site » contient d'anciens réglages. Glissez-y le fichier téléchargé et choisissez Remplacer.":"Pas encore : le dossier « site » contient toujours le fichier d'origine. Glissez-y le fichier téléchargé et choisissez Remplacer."}};
+  const sc=document.createElement("script");sc.charset="utf-8";sc.src="reglages.js?v="+Date.now();
+  const fin=ok=>{sc.remove();const lu=window.REGLAGES;if(lu===undefined)window.REGLAGES=avant;const voulu=JSON.parse(attendu);
+    if(ok&&lu&&sansDate(lu)===sansDate(voulu)){fini("<p><b>C'est vérifié.</b> Le fichier <b>reglages.js</b> est bien rangé dans le dossier <b>site</b>.</p>")}
+    else{r.className="ko";
+      if(!lu)r.textContent="Pas encore : le dossier « site » contient toujours le fichier d'origine. Glissez-y le fichier téléchargé et choisissez Remplacer.";
+      else r.innerHTML="Pas encore : le fichier trouvé dans « site » n'est pas le dernier. "+(lu.enregistre?"Il a été créé le <b>"+heure(lu.enregistre)+"</b>":"Il vient d'un enregistrement plus ancien")+(lu.ecole?" (école : "+String(lu.ecole).replace(/[<&]/g,"")+")":"")+", alors que celui que vous venez de télécharger est du <b>"+heure(voulu.enregistre)+"</b>.<br>Dans Téléchargements, prenez le fichier le plus récent : s'il y en a plusieurs, il s'appelle peut-être « reglages-2.js » ou « reglages (1).js ». Renommez-le en reglages.js, puis glissez-le dans « site »."}};
   sc.onload=()=>fin(true);sc.onerror=()=>fin(false);document.head.appendChild(sc)}
 function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier dimanche de l'Avent "+y+" est le "+long(a)+".";
   if(!keep){$("debut").value=iso(add(a,1));$("fin").value=iso(dernierVendredi(y))}}

@@ -18,7 +18,7 @@ for f,w in FF:
     shutil.copy(f'{p}{f.lower()}-latin-{w}-normal.woff2',f'{OUT}/fonts/{f.lower()}-{w}.woff2')
 assert 'http://' not in s.replace('http://www.w3.org','') and 'https://' not in s, re.findall(r'https?://[^"\' )]+',s.replace('http://www.w3.org',''))[:5]
 # 2. réglages de l'école à la place des dates en dur
-rep('<script>\n','<script src="reglages.js"></script>\n<script>\n')
+rep('<script>\n','<script src="reglages.js" charset="utf-8"></script>\n<script>\n')
 resub(r'const REVEAL_FINAL="[^\n]*\nconst OPEN_HOUR="[^\n]*\nconst LETTER_HOUR="[^\n]*\n','')
 rep('const now=()=>new Date();','''const R=window.REGLAGES||null;
 const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],JRS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
