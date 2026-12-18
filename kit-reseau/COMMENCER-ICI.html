@@ -22,6 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:rgba(253,245,228,.96);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px;min-height:60px}
 .back{display:none;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-weight:500;text-decoration:none}
 .back svg{width:20px;height:20px}
+.logo{display:flex;flex:none;border-radius:50%}.logo svg{display:block}
 .crumb{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topnav{display:flex;gap:6px;flex-wrap:wrap}
 .topnav a{text-decoration:none;font-weight:500;font-size:14.5px;padding:7px 13px;border-radius:999px}
@@ -77,6 +78,7 @@ h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;margin:0 0 2px;
 </head>
 <body>
 <div class="top">
+  <a class="logo" href="#accueil" aria-label="Accueil de l'enquête de l'Avent"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><path d="M27.5 27.5 L38.5 38.5" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><circle cx="17" cy="17" r="14" fill="#2b2860" stroke="#e6a92e" stroke-width="3.4"/><path d="M17.00 8.80 L19.17 14.41 L25.18 14.74 L20.52 18.54 L22.05 24.36 L17.00 21.10 L11.95 24.36 L13.48 18.54 L8.82 14.74 L14.83 14.41Z" fill="#f6c545" stroke="#f6c545" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1" fill="#fff"/><circle cx="26" cy="11.5" r=".8" fill="#fff"/><circle cx="24.5" cy="25" r=".9" fill="#fff"/></svg></a>
   <a class="back" href="#accueil" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Retour</a>
   <div class="crumb" id="crumb">L'enquête de l'Avent</div>
   <nav class="topnav" aria-label="Rubriques">
