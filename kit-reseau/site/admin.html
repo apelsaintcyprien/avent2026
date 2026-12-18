@@ -99,12 +99,14 @@ ol{margin:6px 0 0;padding-left:22px}
 <section class="noprint">
 <h2><span class="num">5</span>Enregistrer</h2>
 <p style="margin-top:0">Le fichier <b>reglages.js</b> doit être enregistré dans le dossier <b>site</b>, à la place de celui qui s'y trouve.</p>
+<p id="savehelp" style="margin:0 0 12px"></p>
 <button class="main" id="save" type="button">Enregistrer les réglages</button>
 <button class="ghost" id="print" type="button" style="margin-left:10px">Imprimer le calendrier</button>
 </section>
 
+<p id="wrong" class="noprint" style="display:none;background:#fde8e4;border:1.5px solid #b5413a;border-radius:12px;padding:12px 16px"><b>Ce n'est pas le bon dossier.</b> Cliquez de nouveau sur « Enregistrer les réglages » et choisissez le dossier de l'enquête : celui qui contient <b>COMMENCER-ICI.html</b>.</p>
 <section id="done" class="noprint">
-<h2>Réglages enregistrés</h2>
+<h2 id="donetitle">Réglages enregistrés</h2>
 <div id="donetext"></div>
 <div class="after"><a class="backlink" style="margin:0;background:var(--gold);border-color:var(--gold);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:10px 20px" href="index.html" target="_blank" rel="noopener" id="golink">Ouvrir l'enquête pour vérifier</a><a class="backlink" style="margin:0" href="../COMMENCER-ICI.html">Retour à l'accueil</a></div>
 </section>
@@ -163,11 +165,25 @@ function render(){const days=classDays(),cal=$("cal"),w=weekdays();cal.className
   $("recap").innerHTML=ok?`<table><thead><tr><th>N°</th><th>Témoin</th><th>Jour</th><th>Ouverture</th><th>Lettre affichée</th></tr></thead><tbody>${sch.map(t=>`<tr><td>${t.n}</td><td>${NOMS[t.n-1]}</td><td>${long(parse(t.date))}${t.moment?" ("+t.moment+")":""}</td><td>${t.ouverture.slice(11,16).replace(":"," h ")}</td><td>${t.n===14?"le "+long(parse($("fin").value))+" à "+$("hfinal").value.replace(":"," h "):t.lettre.slice(11,16).replace(":"," h ")}</td></tr>`).join("")}</tbody></table>`:""}
 function fileText(){const sch=schedule();const R={version:1,ecole:$("ecole").value.trim(),annee:+$("annee").value,joursDeClasse:weekdays(),final:$("fin").value+"T"+$("hfinal").value+":00",temoins:sch,compte:counts};
   return "// Réglages de l'enquête de l'Avent. Fichier produit par admin.html : ne pas modifier à la main.\nwindow.REGLAGES="+JSON.stringify(R,null,1)+";\n"}
-async function save(){const txt=fileText();let how="";
-  if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:"reglages.js",types:[{description:"Réglages",accept:{"text/javascript":[".js"]}}]});const w=await h.createWritable();await w.write(txt);await w.close();how="picker"}catch(e){if(e&&e.name==="AbortError")return}}
+async function ecrire(dir,txt){ // dir = le dossier de l'enquête, ou son sous-dossier "site"
+  let site=null;
+  try{await dir.getFileHandle("admin.html");site=dir}catch(e){}
+  if(!site){try{const d=await dir.getDirectoryHandle("site");await d.getFileHandle("admin.html");site=d}catch(e){}}
+  if(!site)return false;
+  const h=await site.getFileHandle("reglages.js",{create:true});const w=await h.createWritable();await w.write(txt);await w.close();
+  const relu=await (await h.getFile()).text();if(relu!==txt)throw new Error("relecture");
+  return true}
+async function save(){const txt=fileText();let how="",pb="";
+  if(window.showDirectoryPicker){
+    for(let essai=0;essai<3&&!how;essai++){
+      try{const dir=await showDirectoryPicker({id:"enquete-avent",mode:"readwrite"});
+        if(await ecrire(dir,txt))how="direct";
+        else{$("wrong").style.display="block";$("wrong").scrollIntoView({behavior:"smooth",block:"center"});return}}
+      catch(e){if(e&&e.name==="AbortError")return;pb=(e&&e.name)||"erreur";break}}}
+  $("wrong").style.display="none";
   if(!how){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download="reglages.js";document.body.appendChild(a);a.click();a.remove();how="download"}
-  $("done").style.display="block";
-  $("donetext").innerHTML=how==="picker"?"<p>Si vous avez bien choisi le dossier <b>site</b> et remplacé le fichier <b>reglages.js</b>, tout est prêt.</p><ol><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>":"<p>Le fichier <b>reglages.js</b> vient d'être téléchargé (dossier Téléchargements).</p><ol><li>Glissez-le dans le dossier <b>site</b> et acceptez de remplacer l'ancien.</li><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>";
+  $("done").style.display="block";$("donetitle").textContent=how==="direct"?"Réglages enregistrés dans le dossier":"Encore un geste : ranger le fichier";
+  $("donetext").innerHTML=how==="direct"?"<p><b>C'est fait.</b> Les réglages sont écrits au bon endroit (dossier <b>site</b>, fichier <b>reglages.js</b>) et ont été relus pour vérification.</p><ol><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol>":"<p>Ce navigateur ne permet pas à une page d'écrire dans un dossier"+(pb?" ("+pb+")":"")+" : le fichier <b>reglages.js</b> vient donc d'être téléchargé (dossier Téléchargements).</p><ol><li>Glissez-le dans le dossier <b>site</b> et acceptez de remplacer l'ancien.</li><li>Ouvrez l'enquête pour vérifier que le nom de l'école et les dates sont les bons.</li><li>Copiez ensuite tout le dossier sur le réseau de l'école ou sur les clés des classes.</li></ol><p>Pour un enregistrement direct, sans rien déplacer, ouvrez cette page avec <b>Chrome</b> ou <b>Edge</b>.</p>";
   $("done").scrollIntoView({behavior:"smooth"})}
 function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier dimanche de l'Avent "+y+" est le "+long(a)+".";
   if(!keep){$("debut").value=iso(add(a,1));$("fin").value=iso(dernierVendredi(y))}}
@@ -178,6 +194,7 @@ function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier
   else{const y=today>new Date(today.getFullYear(),11,20)?today.getFullYear()+1:today.getFullYear();$("annee").value=y;buildWd(wdDefault);setYear(y,false);autoFill()}
   $("annee").onchange=()=>{const y=+$("annee").value;if(y>=2026&&y<=2060){setYear(y,false);autoFill()}};
   ["debut","fin"].forEach(i=>$(i).onchange=autoFill);["hmatin","haprem","hlettre","hfinal"].forEach(i=>$(i).onchange=render);
+  $("savehelp").innerHTML=window.showDirectoryPicker?"Une fenêtre va s'ouvrir : choisissez le dossier de l'enquête (celui qui contient <b>COMMENCER-ICI.html</b>) et autorisez la modification. Les réglages s'y enregistrent directement.":"Avec ce navigateur, le fichier de réglages sera téléchargé et il faudra le glisser dans le dossier <b>site</b>. Avec <b>Chrome</b> ou <b>Edge</b>, il s'enregistre directement au bon endroit.";
   $("auto").onclick=autoFill;$("save").onclick=save;$("print").onclick=()=>print()})();
 </script>
 </body>
