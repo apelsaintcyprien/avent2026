@@ -213,7 +213,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;tex
 <div class="tip" id="tip" role="status"></div>
 <div class="ov" id="ov" aria-hidden="true"><div class="book" id="book" role="dialog" aria-modal="true" aria-label="Témoin"></div></div>
 
-<script src="reglages.js" charset="utf-8"></script>
+<script>document.write('<script src="reglages.js?v='+Date.now()+'" charset="utf-8"><\/script>')</script>
 <script>
 /* ===================== DONNÉES ===================== */
 const PHRASE="IL EST PARMI NOUS";
@@ -552,7 +552,7 @@ function init(){
 }
 /* À l'arrivée sur le site : on reste sur la carte, centrée sur la tuile du jour (voir tout en bas) */
 let clicks=0,ct;$("eb").addEventListener("click",()=>{clicks++;clearTimeout(ct);ct=setTimeout(()=>clicks=0,900);if(clicks>=3){clicks=0;preview=true;try{localStorage.setItem("avent-apercu","1")}catch(e){}init();tip("Mode aperçu : tous les jours sont ouverts")}});
-if(!R){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;background:#fdf5e4;font-family:Poppins,sans-serif;color:#2b2860;text-align:center;padding:24px"><div style="max-width:560px"><div style="font-family:Fredoka,sans-serif;font-weight:700;font-size:38px;line-height:1.1">Cette enquête n\'est pas encore réglée</div><p style="font-size:19px;line-height:1.5">Avant de la partager avec les classes, indiquez le nom de l\'école et les dates.</p><a href="admin.html" style="display:inline-block;margin-top:8px;padding:14px 28px;border-radius:999px;background:#e6a92e;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;text-decoration:none">Ouvrir les réglages</a><br><a href="../COMMENCER-ICI.html" style="display:inline-block;margin-top:18px;color:#2b2860;font-weight:500">← Retour à l\'accueil</a></div></div>'}
+if(!R){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;background:#fdf5e4;font-family:Poppins,sans-serif;color:#2b2860;text-align:center;padding:24px"><div style="max-width:560px"><div style="font-family:Fredoka,sans-serif;font-weight:700;font-size:38px;line-height:1.1">Cette enquête n\'est pas encore réglée</div><p style="font-size:19px;line-height:1.5">Avant de la partager avec les classes, indiquez le nom de l\'école et les dates.</p><a href="admin.html" style="display:inline-block;margin-top:8px;padding:14px 28px;border-radius:999px;background:#e6a92e;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;text-decoration:none">Ouvrir les réglages</a><br><a href="#" onclick="location.replace(\'index.html?v=\'+Date.now());return false" style="display:inline-block;margin-top:14px;color:#2b2860;font-weight:500">Je viens de ranger le fichier : réessayer</a><br><a href="../COMMENCER-ICI.html" style="display:inline-block;margin-top:18px;color:#2b2860;font-weight:500">← Retour à l\'accueil</a></div></div>'}
 else{addEventListener("hashchange",route);init();}
 if(!location.hash)setTimeout(()=>scrollToToday(true),600);
 /* Page restée ouverte : la tuile se débloque toute seule à 9h (et la lettre à l'heure prévue) */

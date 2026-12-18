@@ -133,7 +133,7 @@ ol{margin:6px 0 0;padding-left:22px}
 </section>
 </main>
 
-<script src="reglages.js" charset="utf-8"></script>
+<script>document.write('<script src="reglages.js?v='+Date.now()+'" charset="utf-8"><\/script>')</script>
 <script>
 const $=id=>document.getElementById(id);
 const NOMS=["Rachel","Père Claude","Le crieur","Le pêcheur","Bourricot","Tobie","Myriam","Élie","Le gardien","Anna","L'étoile","L'aubergiste","Benjamin","Le bœuf"];
@@ -234,7 +234,7 @@ function setYear(y,keep){const a=avent(y);$("aventhelp").textContent="Le premier
   $("annee").onchange=()=>{const y=+$("annee").value;if(y>=2026&&y<=2060){setYear(y,false);autoFill()}};
   ["debut","fin"].forEach(i=>$(i).onchange=autoFill);["hmatin","haprem","hlettre","hfinal"].forEach(i=>$(i).onchange=render);
   $("savehelp").innerHTML=window.showDirectoryPicker?"Une fenêtre va s'ouvrir : choisissez le dossier de l'enquête (celui qui contient <b>COMMENCER-ICI.html</b>) et autorisez la modification. Les réglages s'y enregistrent directement.":"Avec ce navigateur, le fichier de réglages sera téléchargé et il faudra le glisser dans le dossier <b>site</b>. Avec <b>Chrome</b> ou <b>Edge</b>, il s'enregistre directement au bon endroit.";
-  $("verif").onclick=verifier;$("redl").onclick=()=>telecharger(dernier);$("rangeclose").onclick=()=>$("range").classList.remove("on");
+  $("golink").href="index.html?v="+Date.now();$("verif").onclick=verifier;$("redl").onclick=()=>telecharger(dernier);$("rangeclose").onclick=()=>$("range").classList.remove("on");
   $("auto").onclick=autoFill;$("save").onclick=save;$("print").onclick=()=>print()})();
 </script>
 </body>

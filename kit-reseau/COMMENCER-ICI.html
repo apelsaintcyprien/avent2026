@@ -93,7 +93,7 @@ body.play.fiche #gear{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.doc{transition:none}}
 </style>
 <script>window.REGLAGES=null</script>
-<script src="site/reglages.js" charset="utf-8"></script>
+<script>document.write('<script src="site/reglages.js?v='+Date.now()+'" charset="utf-8"><\/script>')</script>
 </head>
 <body>
 <div class="top">
@@ -222,7 +222,7 @@ $("g-imprimer").innerHTML=PRINT.map(card).join("");
 const REGLE=!!window.REGLAGES;
 function show(){let v=location.hash.slice(1);if(!v)v=REGLE?"enquete":"accueil";if(v!=="enquete"&&!TITLES[v])v="accueil";
   const pl=v==="enquete",box=$("play");if(!pl)document.body.classList.remove("fiche");document.body.classList.toggle("play",pl);
-  if(pl){if(!box.firstChild)box.innerHTML='<iframe src="site/index.html" title="L\'enquête de l\'Avent" allow="fullscreen" allowfullscreen></iframe>';document.title="L'enquête de l'Avent";return}
+  if(pl){if(!box.firstChild)box.innerHTML='<iframe src="site/index.html?v='+Date.now()+'" title="L\'enquête de l\'Avent" allow="fullscreen" allowfullscreen></iframe>';document.title="L'enquête de l'Avent";return}
   box.innerHTML="";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".topnav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
